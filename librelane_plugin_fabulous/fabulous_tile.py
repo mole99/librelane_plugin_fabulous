@@ -489,7 +489,7 @@ class FABulousTile(Classic):
 
             # Check external pins side
             for bel in tile.bels:
-                if (bel.externalInput or bel.externalOutput) and not self.config[
+                if (bel.external_input_ports or bel.external_output_ports) and not self.config[
                     "FABULOUS_EXTERNAL_SIDE"
                 ]:
                     err("Please specify FABULOUS_EXTERNAL_SIDE")
@@ -501,13 +501,13 @@ class FABulousTile(Classic):
 
             if self.config["FABULOUS_EXTERNAL_SIDE"] == "N":
                 for bel in tile.bels:
-                    info(bel.inputs)
-                    info(bel.outputs)
-                    info(bel.externalInput)
-                    info(bel.externalOutput)
+                    info(bel.input_ports)
+                    info(bel.output_ports)
+                    info(bel.external_input_ports)
+                    info(bel.external_output_ports)
 
-                    north_ports.extend(bel.externalInput)
-                    north_ports.extend(bel.externalOutput)
+                    north_ports.extend([port.name for port in bel.external_input_ports])
+                    north_ports.extend([port.name for port in bel.external_output_ports])
 
             for port in [
                 port for port in tile.getNorthSidePorts() if port.io_direction == IO.OUTPUT
@@ -532,13 +532,13 @@ class FABulousTile(Classic):
 
             if self.config["FABULOUS_EXTERNAL_SIDE"] == "E":
                 for bel in tile.bels:
-                    info(bel.inputs)
-                    info(bel.outputs)
-                    info(bel.externalInput)
-                    info(bel.externalOutput)
+                    info(bel.input_ports)
+                    info(bel.output_ports)
+                    info(bel.external_input_ports)
+                    info(bel.external_output_ports)
 
-                    east_ports.extend(bel.externalInput)
-                    east_ports.extend(bel.externalOutput)
+                    east_ports.extend([port.name for port in bel.external_input_ports])
+                    east_ports.extend([port.name for port in bel.external_output_ports])
 
             for port in [
                 port for port in tile.getEastSidePorts() if port.io_direction == IO.INPUT
@@ -563,13 +563,13 @@ class FABulousTile(Classic):
 
             if self.config["FABULOUS_EXTERNAL_SIDE"] == "S":
                 for bel in tile.bels:
-                    info(bel.inputs)
-                    info(bel.outputs)
-                    info(bel.externalInput)
-                    info(bel.externalOutput)
+                    info(bel.input_ports)
+                    info(bel.output_ports)
+                    info(bel.external_input_ports)
+                    info(bel.external_output_ports)
 
-                    south_ports.extend(bel.externalInput)
-                    south_ports.extend(bel.externalOutput)
+                    south_ports.extend([port.name for port in bel.external_input_ports])
+                    south_ports.extend([port.name for port in bel.external_output_ports])
 
             for port in [
                 port for port in tile.getSouthSidePorts() if port.io_direction == IO.INPUT
@@ -594,13 +594,13 @@ class FABulousTile(Classic):
 
             if self.config["FABULOUS_EXTERNAL_SIDE"] == "W":
                 for bel in tile.bels:
-                    info(bel.inputs)
-                    info(bel.outputs)
-                    info(bel.externalInput)
-                    info(bel.externalOutput)
+                    info(bel.input_ports)
+                    info(bel.output_ports)
+                    info(bel.external_input_ports)
+                    info(bel.external_output_ports)
 
-                    west_ports.extend(bel.externalInput)
-                    west_ports.extend(bel.externalOutput)
+                    west_ports.extend([port.name for port in bel.external_input_ports])
+                    west_ports.extend([port.name for port in bel.external_output_ports])
 
             for port in [
                 port for port in tile.getWestSidePorts() if port.io_direction == IO.OUTPUT
@@ -881,8 +881,8 @@ class FABulousTile(Classic):
             # Finally, add external ports
             if self.config["FABULOUS_EXTERNAL_SIDE"]:
                 ports = []
-                ports.extend(bel.externalInput)
-                ports.extend(bel.externalOutput)
+                ports.extend([port.name for port in bel.external_input_ports])
+                ports.extend([port.name for port in bel.external_output_ports])
 
                 port_sides_dict[self.config["FABULOUS_EXTERNAL_SIDE"]].append(ports)
 

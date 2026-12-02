@@ -23,9 +23,10 @@
   pick,
   sdf-timing,
   jinja2,
-  version ? "2.0.0",
-  rev ? "9e2c46bfbd211f5492d71ab286cc89216f4e5697",
-  sha256 ? "sha256-yIa/TJA8GHYdQ8Sj4wvPKMRPr4gNd7ddJCtrWK9v+Ok=",
+  uv,
+  version ? "2.3.1",
+  rev ? "v2.3.1",
+  sha256 ? "sha256-k8a6k4r72UvHVxlxRGsJTQY8XYTKmB4e6fsfI8XpE3M=",
 }:
 let
 
@@ -76,6 +77,7 @@ let
       sdf-timing
       setuptools
       jinja2
+      uv
     ];
 
     pythonRelaxDeps = [
@@ -86,9 +88,8 @@ let
       "packaging"
       "numpy"
       "networkx"
+      "uv"
     ];
-
-
 
     # Remove the executables as they make problems with Nix?
     postPatch = ''
@@ -97,7 +98,7 @@ let
         --replace-fail "fabulous = \"fabulous.fabulous:main\"" ""
 
       substituteInPlace pyproject.toml \
-        --replace-fail "\"librelane>=3.1.0.dev4\"," "" \
+        --replace-fail "\"librelane>=3.1.0.dev8\"," "" \
         --replace-fail "\"ciel>=3.0.0\"," "" \
         --replace-fail "\"go-task-bin>=3.40.0\"," "" \
         --replace-fail "\"setuptools>=83.0.0\"" "\"setuptools>=64\"" \
