@@ -373,18 +373,21 @@ class FABulousFabric(Classic):
         )
 
         # Export nextpnr model
-        npnrModel = model_gen_npnr.genNextpnrModel(self.fabric)
+        pip_str, bel_str, bel_v2_str, bel_v3_str, constrain_str = model_gen_npnr.genNextpnrModel(self.fabric)
         with open(os.path.join(self.run_dir, f"pips.txt"), "w") as f:
-            f.write(npnrModel[0])
+            f.write(pip_str)
 
         with open(os.path.join(self.run_dir, f"bel.txt"), "w") as f:
-            f.write(npnrModel[1])
+            f.write(bel_str)
 
         with open(os.path.join(self.run_dir, f"bel.v2.txt"), "w") as f:
-            f.write(npnrModel[2])
+            f.write(bel_v2_str)
+
+        with open(os.path.join(self.run_dir, f"bel.v3.txt"), "w") as f:
+            f.write(bel_v3_str)
 
         with open(os.path.join(self.run_dir, f"template.pcf"), "w") as f:
-            f.write(npnrModel[3])
+            f.write(constrain_str)
 
         initial_state = State(
             copying=initial_state,
@@ -881,15 +884,11 @@ class FABulousFabric(Classic):
             # target = TimingModelTarget(target)
             ftmi = FABulousTimingModelInterface(config=iconfig, fabric=self.fabric)
 
-            model_gen_npnr.write_nextpnr_timing_files(
-                fabric=self.fabric,
-                pip_output_file=Path(os.path.join(self.run_dir, f"pips.{corner}.txt")),
-                bel_output_file=Path(
-                    os.path.join(self.run_dir, f"bel.{corner}.v3.txt")
-                ),
-                delay_model=ftmi,
-                target=target,
-            )
+            # Generate the timing data for PIPs and BELs
+            pip_str, _, _, bel_v3_str, _ = model_gen_npnr.genNextpnrModel(self.fabric, delay_model=ftmi, target=target)
+            
+            Path(os.path.join(self.run_dir, f"pips.{corner}.txt")).write_text(pip_str, encoding="utf-8")
+            Path(os.path.join(self.run_dir, f"bel.{corner}.v3.txt")).write_text(bel_v3_str, encoding="utf-8")
 
             # Unfortunately, this is already too late...
             final_state = State(
