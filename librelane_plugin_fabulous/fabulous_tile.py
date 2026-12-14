@@ -269,6 +269,26 @@ class FABulousTile(Classic):
             default=False,
         ),
         Variable(
+            "FABULOUS_DISABLE_USER_CLOCK",
+            bool,
+            """
+            Disable the built-in global user clock. If disabled,
+            the clock needs to be routed through normal fabric routing.
+            """,
+            default=True,
+        ),
+        Variable(
+            "FABULOUS_PRESERVE_LIST_ORDER",
+            bool,
+            """
+            Whether to preserve the mux input order from each tile's `.list`
+            file in the generated switch matrix CSV. When `False` (default),
+            every connection is written as `1` and order is determined by
+            CSV-column position when read back.
+            """,
+            default=True,
+        ),
+        Variable(
             "FABULOUS_CONFIG_BIT_MODE",
             ConfigBitMode,
             "Config-bit storage mode used when regenerating the tile switch "
@@ -359,9 +379,10 @@ class FABulousTile(Classic):
             f.write("GenerateDelayInSwitchMatrix,80\n")
             f.write("MultiplexerStyle,custom\n")
             f.write(
-                'SuperTileEnable,{"TRUE" if self.config["FABULOUS_SUPERTILE"] else "FALSE"}\n'
+                f'SuperTileEnable,{"TRUE" if self.config["FABULOUS_SUPERTILE"] else "FALSE"}\n'
             )  # TRUE/FALSE
-            f.write("DisableUserCLK,TRUE\n")
+            f.write(f'DisableUserCLK,{"TRUE" if self.config["FABULOUS_DISABLE_USER_CLOCK"] else "FALSE"}\n')
+            f.write(f'PreserveListOrder,{"TRUE" if self.config["FABULOUS_PRESERVE_LIST_ORDER"] else "FALSE"}\n')
 
             if self.config["FABULOUS_SUPERTILE"]:
                 for tile in supertile_tiles:
